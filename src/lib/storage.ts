@@ -90,22 +90,15 @@ export const getStats = (): UserStats => {
 };
 
 export const getLeaderboard = (): LeaderboardEntry[] => {
-  // In MVP, generate mock data. In Phase 2, this would come from backend
-  const mockData: LeaderboardEntry[] = [
-    { username: "RoyalThrone777", count: 142, rank: 1 },
-    { username: "SwiftKing432", count: 138, rank: 2 },
-    { username: "MightyQueen891", count: 125, rank: 3 },
-    { username: "GoldenMaster256", count: 118, rank: 4 },
-    { username: "NobleChampion564", count: 112, rank: 5 },
-    { username: "RoyalMaster123", count: 105, rank: 6 },
-    { username: "SwiftThrone987", count: 98, rank: 7 },
-    { username: getUsername(), count: getStats().totalLogs, rank: 8 },
-    { username: "MightyKing445", count: 87, rank: 9 },
-    { username: "GoldenQueen789", count: 82, rank: 10 },
+  // Only show real user data
+  const currentUser = getUsername();
+  const userStats = getStats();
+  
+  if (userStats.totalLogs === 0) {
+    return [];
+  }
+  
+  return [
+    { username: currentUser, count: userStats.totalLogs, rank: 1 }
   ];
-
-  return mockData.sort((a, b) => b.count - a.count).map((entry, index) => ({
-    ...entry,
-    rank: index + 1,
-  }));
 };
